@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button onclick="showLogin()">Login</button>
+<div class="overlay" id="overlay" onclick="closeLogin()"></div>
+    <!-- from dang nhap -->
+<div class="login-form" id="login-form">
+    <div class="exit" onclick="closeLogin()">x</div>
+    <h1 style="text-align: center;">Login</h1>
+    <form action="" method="post" onsubmit=" return checkLogin()">
+        <label for="user-name">Ten Dang nhap : </label>
+        <input type="text" name="user-name" id="user-name" required><br><br>
+        <label for="passw">Mat Khau : </label>
+        <input type="password" name="passw" id="passw" required><br><br>
+        <input type="submit" value="Dang nhap"><br>
+        <div id="error" class="error"></div>
+    </form> 
+</div>
+<!-- tb kq  -->
+ <div id="login-succes" class="result">Dang nhap thanh cong!!</div>
+<!-- js -->
+
+    <script src="./main.js"></script>
+</body>
+</html>

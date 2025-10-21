@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    var a = b = c =0;
+
+    //callback hell
+    setTimeout(() => {
+        console.log(1);
+            a=1;
+        setTimeout(() => {
+            b=3;
+            console.log(2)
+            setTimeout(() => {
+                c = a+b
+                console.log(3)
+            }, 3000);
+        }, 3000);
+    }, 3000);
+    console.log(c);
+
+// 1 VD Khac --------------------------------------------------
+function hell(value, cb) {
+    cb(value);
+}
+
+// Không sử dụng Promise dẫn đến tạo ra callback hell 
+hell(1, function (valueFromA) {
+    hell(valueFromA + 1, function (valueFromB) {
+        hell(valueFromB + 1, function (valueFromC) {
+            hell(valueFromC + 1, function (valueFromD) {
+                console.log(valueFromD + 1);
+            });
+        });
+    });
+});
+
+// Sử dụng Promise sẽ tạo ra đoạn code dễ đọc hơn và vẫn đảm bảo đúng logic
+function notHell(value) {
+    return new Promise(function (resolve) {
+        resolve(value);
+    });
+}
+
+notHell(1)
+    .then(function (value) {
+        return value + 1;
+    })
+    .then(function (value) {
+        return value + 1;
+    })
+    .then(function (value) {
+        return value + 1;
+    })
+    .then(function (value) {
+        console.log(value + 1);
+    });
+//or ------------------------------------------------
+getData1((result1) => {
+    console.log("Data 1 received:", result1);
+    getData2(result1, (result2) => {
+        console.log("Data 2 received:", result2);
+        getData3(result2, (result3) => {
+            console.log("Data 3 received:", result3);
+            // Và tiếp tục như vậy...
+        });
+    });
+});
+
+
+
+function getData1() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => resolve("Data 1"), 1000);
+    });
+}
+
+function getData2(data) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => resolve(data + " + Data 2"), 1000);
+    });
+}
+
+function getData3(data) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => resolve(data + " + Data 3"), 1000);
+    });
+}
+
+// Xử lý tuần tự với `.then`
+getData1()
+    .then((result1) => {
+        console.log(result1);
+        return getData2(result1);
+    })
+    .then((result2) => {
+        console.log(result2);
+        return getData3(result2);
+    })
+    .then((result3) => {
+        console.log(result3);
+    })
+    .catch((error) => {
+        console.error("Error:", error);
+    });
+
+</script>
+</html>

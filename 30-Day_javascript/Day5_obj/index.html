@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>obj</h1>
+</body>
+<script>
+    var myInf ={
+        name: 'congQuan',
+        age: 20,
+        address: 'HaNam',
+        getName(){
+            return `ten : ${this.name} tuoi :${this.age} `
+        }
+    }
+    myInf.email ='nguyencongquan@gmail.com'
+    console.log(myInf)
+    console.log(myInf['age'])
+
+    //delete myInf.age
+
+    //key : thuoctinh(or propeerty)      function :phuongthuc(or method)
+    console.log(myInf.getName())
+
+
+//constructor
+function User(name,age,address){
+    this.name = name;
+    this.age = age;
+    this.address = address;
+    this.getinf = function(){
+        return `${name} ${age} ${address}`;
+    }
+}
+var n = new User('quan',20,'hanam');
+console.log(n.getinf());
+n.comment ='la sao day'
+console.log(n)
+
+// _______________________________________________
+function Animal(name,leg,speed){
+    this.name = name;
+    this.leg = leg;
+    this.speed = speed;
+    this.inf = function getinf(){
+        return `${this.name} ${this.leg} ${this.speed}`
+    }
+}
+var parrot = new Animal('Cat',4,60);
+Animal.prototype.lop ='an tap'
+Animal.prototype.getName = function(){
+    return `${this.lop}`
+}
+console.log(parrot)
+console.log(parrot.lop)
+
+// _________obj date________________________
+var date = new Date();
+console.log(`${date.getDate()}/${date.getMonth()}/${date.getFullYear()}   `)
+
+//__________math (luu y math ko phai constructo)________________
+console.log(Math.round(2.8))
+console.log(Math.abs(-5))
+console.log(Math.ceil(5.1))
+console.log(Math.floor(6.9))
+
+var bonus =[
+    '10 coins',
+    '11 coins',
+    '12 coins',
+    '13 coins',
+    '14 coins',
+    '15 coins',
+    '16 coins',
+]
+console.log(Math.round(Math.random() *10));
+var random_bonus = Math.floor(Math.random() *6)
+console.log(bonus[random_bonus])
+
+//ti le 5% 
+var n =  Math.floor(Math.random() *100);
+let random_nhan_pham_ne =() =>{
+    if(n<5){
+    console.log('Thanh cong ');
+}else{
+    console.log('that bai');
+}
+}
+random_nhan_pham_ne();
+
+// ___________________________________________
+
+var weapon_3_Star = ['Vô Phong Kiếm']
+var character_4_Star = ['Bennett', 'Xingqiu', 'Fischl', 'Barbara', 'Yanfei', 'Sayu']
+var character_5_Star_common = ['Diluc', 'Dehya', 'Qiqi', 'Jean', 'Tighnari', 'Keqing', 'Mona']
+var character_5_Star_limited = ['Furina', 'Arlecchino']
+function randomRarity() {
+    return (Math.random() * 100).toFixed(1)
+}
+function randomCommnon_Limited() {
+    return Math.floor(Math.random() * 100)
+}
+function randomCharacter(numCharacter) {
+    return Math.floor(Math.random() * numCharacter)
+}
+function gacha () {
+    var resultGacha = []
+    for ( var i = 0; i < 10; i++) {
+        if(randomRarity() <= 0.6) {
+            if (randomCommnon_Limited() < 50) {
+                resultGacha.push(character_5_Star_limited[randomCharacter(2)])
+            }
+            else {
+                resultGacha.push(character_5_Star_common[randomCharacter(7)])
+            }
+        }
+        else if (randomRarity() <= 5.1) {
+            resultGacha.push(character_4_Star[randomCharacter(6)])
+        }
+        else {
+            resultGacha.push(weapon_3_Star[0])
+        }
+    }
+    return resultGacha.join('\n')
+}
+while(confirm(gacha())) {
+    if (confirm('Làm phát nữa không bạn ey!!!')) {
+        continue
+    }
+    else {
+        alert('Bạn sợ à :))')
+        break
+    }
+}
+// __________________________________________________________
+
+
+</script>
+</html>

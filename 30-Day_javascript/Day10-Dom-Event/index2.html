@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" name="" id="">
+    <input type="checkbox" name="" id="">
+    <select>
+        <option value="1">java</option>
+        <option value="2">Php</option>
+        <option value="3">dart</option>
+    </select>
+</body>
+<script>
+    //onchange : lay khi blur ra ngoai  
+    //oninput : nhap toi dau lay toi do
+    //hau nhu cai input deu sd onchange het =)) thic thi tim hieu them di,may cai form do do a =))
+    //key up/down   : phim len phim xuong
+
+    var inputt ='';
+    var x = document.querySelector('input[type=text]')
+    // console.log(x)
+
+    //lay gtri nhap vao 
+    x.onchange = function(e){
+        // console.log(e.target.value);
+        inputt = e.target.value; 
+    }
+
+    //ktra xem co checked vao do ko
+    var checked = document.querySelector('input[type=checkbox]')
+    // console.log(checked)
+    checked.onchange = function(e){
+        // console.log(e.target)
+        console.log(e.target.checked)
+    }
+
+
+    //lay cai select
+    var selectt = document.querySelector('select')
+    // console.log(selectt);
+    selectt.onchange = function(e){
+        console.log(e.target.value)
+    }
+
+
+    //key   : may cai nay tang trai nghiem nguoi dung 
+    // onkeyup ,onkeydown, onkeypress 
+    document.onkeyup = function(e){
+        // console.log(e.which);
+        // console.log(e.code)     // cx tuong tu nhung ko phai la so =))
+        // console.log(e.key)
+        switch(e.which){
+            case 27 : console.log('EXIT');break;  // 27 la phim esc
+        }
+    }
+    
+
+</script>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>test</h1>
+    <h1 class="heading">head  textttt</h1>
+    <div class="box"></div>
+</body>
+<script>
+/*HTML DOM - Document Object Model .Có 3 thành phần
+1.Element
+2.Attribute
+3.Text
+--Thông qua DOM, chúng ta có thể chỉnh sửa(thêm, sửa, xóa) được toàn bộ trang web. (các thẻ, các id, class, text ở trong source code website) 
+*/
+console.log(document);
+
+// document.getElementsByClassName() tra ve mot html collection -> [] nen phai truy xuat
+
+
+//co the them thuoc tinh tu js
+var x = document.getElementsByTagName('h1')[0]
+console.log(x)
+x.id='test'
+x.className ='class test'
+//or cai nay dung de dat attribute bat ky 
+x.setAttribute('title','test')
+console.log(x.getAttribute('class')) // or
+console.log(x.id +' '+ x.className)
+//set va get dung de lay may cai ko hop le => thuong dc dung nhieu
+x.classList.add ('class2','class3')// them nhieu class vao 1 the
+
+// innerText, textContent
+var head_test= document.querySelector('.heading')
+head_test.textContent = 'text-connet' // cai kia cx z
+/*
+innerText:
+Chỉ lấy hoặc thiết lập văn bản mà người dùng có thể nhìn thấy.
+Bỏ qua các phần tử ẩn (bị ẩn bởi CSS).
+Kích hoạt lại bố cục (reflow) và vẽ lại (repaint) khi được sử dụng, do đó có thể chậm hơn.
+
+textContent:
+Lấy hoặc thiết lập toàn bộ văn bản của một phần tử, bao gồm cả văn bản trong các phần tử ẩn.
+Không kích hoạt lại bố cục và vẽ lại, do đó nhanh hơn.
+Bảo toàn khoảng trắng và định dạng văn bản như trong mã nguồn HTML.
+*/
+var box = document.querySelector('.box')
+box.innerHTML ='<h1>anh la ai</h1>'
+var box_h1 = document.querySelector('.box h1');
+box_h1.className ='box-h1'
+box_h1.classList.add('box2-h1','box3-h1')
+box_h1.setAttribute('title','title_box_h1')
+console.log(box.outerHTML)
+
+//hàm render sẽ có nhiệm vụ chèn giá trị của html vào trong thẻ ul đã cho trước.
+function render(html) {
+    var x = document.querySelector('ul')
+    x.innerHTML = html
+}
+//
+var courses = ['HTML & CSS', 'Javascript', 'PHP', 'Java']
+
+function render(courses) {
+    var ul_node = document.querySelector('.courses-list');
+    courses.forEach(x => {
+        ul_node.innerHTML +=`<li>${x}</li>` // forEach tra ve void nen z
+    })
+}
+function render2(cous){
+    document.querySelector('ul').innerHTML = cous.map(x => `<li>${x}</li>`).join('');
+}
+var cou = ['HTML & CSS', 'Javascript', 'PHP', 'Java']
+console.log(cou.map((a,b)=>({id :b, name : a})));
+var x = cou.map(x => x);
+
+console.log([document.querySelector('.box')])
+
+</script>
+</html> 

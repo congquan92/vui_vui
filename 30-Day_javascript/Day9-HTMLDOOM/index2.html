@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+.red{
+    color: red;
+}
+
+</style>
+<body>
+    <div class="box"></div>
+    <div id="box" class="box1"></div>
+    <div class="boxx">Hello</div>
+</body>
+<script>
+    var boxNode = document.querySelector('.box');
+    var box1Node = document.getElementsByClassName('box1')[0]
+    var boxIdNode = document.getElementById('box') // id thi no se goi ys style con may cai kia code tay 
+    //style 
+    //c1
+    boxNode.style.backgroundColor ='red' 
+    boxNode.style.height = '200px' 
+    boxNode.style.width ='200px'
+    //c2 chi 1 luot 
+    Object.assign(box1Node.style,{
+        backgroundColor : 'green' ,
+        height : '200px' ,
+        width :'200px'
+    })
+    console.log(box1Node.style)
+
+    //class list
+    /*
+    1.add (them )
+    2.contain (ktra xem co class do ko )
+    3.remove
+    4.toggle
+    5.replace - thay the (dt,dt-thay)
+    */
+   var boxx = document.querySelector('.boxx')
+   setInterval(() => {
+    boxx.classList.toggle('red');
+   }, 1000); // nhap nhay
+   console.log(boxx.classList)
+
+   
+//tuong duong nhau
+var n = document.getElementsByTagName('p')[0]
+// n.classList.remove('sub-title')
+// n.classList.add('content')
+n.classList.replace('sub-title','content')
+
+</script>
+</html>

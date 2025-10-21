@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+//1.Promise resolve
+//2.Promise reject
+//3.Promise.all
+
+//
+var promise = new Promise(function(resolve,reject){
+    //logic
+    //resolve('Sucess');
+    reject('Error');
+
+});
+promise.then(function(result){  //thanh cong
+    console.log('Result : ' + result);
+})
+       .catch(function(err){
+        console.log('Error :' + err)
+       });
+
+//1.
+var promise1 = Promise.resolve('Succes');
+promise1.then(function(res){
+    console.log("result:"+res);
+})
+var promise2 = Promise.reject('Error');
+promise2.catch(function(res){
+    console.log("Result:"+res);
+})
+//3
+var promisee1 = new Promise(function(resolve){
+    setTimeout(() => {
+        resolve([1]);        
+    }, 1000);
+})
+var promisee2 = new Promise(function(resolve){
+    setTimeout(() => {
+        resolve([2,3]);        
+    }, 2000);
+})
+
+Promise.all([promisee1,promisee2])
+    .then(function([res1,res2]){
+        console.log(res1.concat(res2));
+    });
+</script>
+</html>

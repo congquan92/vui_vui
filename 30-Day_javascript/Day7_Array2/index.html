@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Array2</h1>
+</body>
+<script>
+/*
+    Array methods :
+       forEach()
+       every()
+       some()
+       find()
+       find()
+       filter()
+       map()
+       reduce()
+*/
+// Mảng 
+
+courses=[
+  {
+    id :0,
+    name: "html",
+    coin:200
+  },
+  {
+      id :1,
+      name: "php",
+      coin:0
+  },
+  {
+      id :2,
+      name: "java",
+      coin:300
+  },
+  {
+      id :1,
+      name: "html",
+      coin:200
+  },
+  {
+      id :1,
+      name: "css",
+      coin:300
+  },
+]
+    courses.forEach(function (course,index) {
+      console.log(index,course)
+    })
+    var check=courses.every(function (course,indel) {
+     return course.coin===0
+    
+    });
+    console.log("every()"+" check all coin=0 : " +check)
+     var check=courses.every(function (course,indel) {
+          return course.coin===200
+        
+     });
+        console.log("some()"+" check coin=200 : "+check)
+      var check=courses.find(function (course,indel) {
+        return course.name==="html"
+
+      });
+      console.log("find()"+" check name html : ")
+      console.log(check)
+ 
+        var check=courses.filter(function (course,indel) {
+          return course.name==="html"
+
+        });
+        console.log("filter()"+" check name html : ")
+        console.log(check)
+//-----------------------------------------------------------------------------------
+ const sports = [
+    {
+        name: 'Bóng rổ',
+        like: 6
+    },
+    {
+        name: 'Bơi lội',
+        like: 5
+    },
+    {
+        name: 'Bóng đá',
+        like: 10
+    },
+]
+
+function getMostFavoriteSporjjt(arr){
+    return arr.filter(s=>s.like > 5)
+}
+
+let getMostFavoriteSport =(arr) =>{
+    return arr.filter(sp => sp.like >5)
+}
+
+// Kỳ vọng
+console.log(getMostFavoriteSport(sports)) 
+// Output: [{ name: 'Bóng rổ, like: 6 }, { name: 'Bóng đá, like: 10 }]
+
+// ---------------------------------------------------
+var sportss = [
+    {
+        name: 'Bơi lội',
+        gold: 11
+    },
+    {
+        name: 'Boxing',
+        gold: 3
+    },
+    {
+        name: 'Đạp xe',
+        gold: 4
+    },
+    {
+        name: 'Đấu kiếm',
+        gold: 5
+    },
+]
+
+let getTotalGold = (arr) =>{
+    return arr.reduce( (x,n)=> x+=n.gold,0)
+}
+
+// Expected results:
+console.log(getTotalGold(sportss)) // Output: 23
+//-------------------------------------------------------
+
+
+ 
+sports.forEach(x=>console.log(x)) // foreach chi chay ko tra gi het
+
+var a = sports.map((x) =>`Mon : ${x.name}`)
+console.log(a);
+console.log(sports)
+
+const sumlike = sports.reduce((x,n)=> x+=n.like,0);
+console.log(sumlike);
+
+
+// flat array with reduce 
+var flat = [2,23,[342,23],3242,[324,44]]
+var xuly = flat.reduce((flatout,item) => flatout.concat(item) ,[]);
+console.log(xuly);
+
+var topics = [
+    {
+        topic : "Font-end",
+        courses :[
+            {
+                id :1,
+                title : "HTML,CSS"
+            },
+            {
+                id : 2,
+                title :"JAVASCRIPT"
+            }
+        ]
+    },{
+        topic : "Back-end",
+        courses : [
+            {
+                id : 1,
+                title : "PHP"
+            },
+            {
+                id : 2,
+                title :"Node.js"
+            }
+        ]
+    }
+]
+
+var newC = topics.reduce((x,n) => x.concat(n.courses),[])
+console.log(newC)
+// -------------
+var watchList = [
+  {
+    "Title": "Inception",
+    "Year": "2010",
+    "Rated": "PG-13",
+    "Released": "16 Jul 2010",
+    "Runtime": "148 min",
+    "Genre": "Action, Adventure, Crime",
+    "Director": "Christopher Nolan",
+    "Writer": "Christopher Nolan",
+    "Actors": "Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page, Tom Hardy",
+    "Plot": "A thief, who steals corporate secrets through use of dream-sharing technology, is given the inverse task of planting an idea into the mind of a CEO.",
+    "Language": "English, Japanese, French",
+    "Country": "USA, UK",
+    "imdbRating": "8.8",
+    "imdbVotes": "1,446,708",
+    "imdbID": "tt1375666",
+    "Type": "movie",
+  },
+  {
+    "Title": "Interstellar",
+    "Year": "2014",
+    "Rated": "PG-13",
+    "Released": "07 Nov 2014",
+    "Runtime": "169 min",
+    "Genre": "Adventure, Drama, Sci-Fi",
+    "Director": "Christopher Nolan",
+    "Writer": "Jonathan Nolan, Christopher Nolan",
+    "Actors": "Ellen Burstyn, Matthew McConaughey, Mackenzie Foy, John Lithgow",
+    "Plot": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+    "Language": "English",
+    "Country": "USA, UK",
+    "imdbRating": "8.6",
+    "imdbVotes": "910,366",
+    "imdbID": "tt0816692",
+    "Type": "movie",
+  },
+  {
+    "Title": "The Dark Knight",
+    "Year": "2008",
+    "Rated": "PG-13",
+    "Released": "18 Jul 2008",
+    "Runtime": "152 min",
+    "Genre": "Action, Adventure, Crime",
+    "Director": "Christopher Nolan",
+    "Writer": "Jonathan Nolan (screenplay), Christopher Nolan (screenplay), Christopher Nolan (story), David S. Goyer (story), Bob Kane (characters)",
+    "Actors": "Christian Bale, Heath Ledger, Aaron Eckhart, Michael Caine",
+    "Plot": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, the caped crusader must come to terms with one of the greatest psychological tests of his ability to fight injustice.",
+    "Language": "English, Mandarin",
+    "Country": "USA, UK",
+    "imdbRating": "9.0",
+    "imdbVotes": "1,652,832",
+    "imdbID": "tt0468569",
+    "Type": "movie",
+  },
+  {
+    "Title": "Batman Begins",
+    "Year": "2005",
+    "Rated": "PG-13",
+    "Released": "15 Jun 2005",
+    "Runtime": "140 min",
+    "Genre": "Action, Adventure",
+    "Director": "Christopher Nolan",
+    "Writer": "Bob Kane (characters), David S. Goyer (story), Christopher Nolan (screenplay), David S. Goyer (screenplay)",
+    "Actors": "Christian Bale, Michael Caine, Liam Neeson, Katie Holmes",
+    "Plot": "After training with his mentor, Batman begins his fight to free crime-ridden Gotham City from the corruption that Scarecrow and the League of Shadows have cast upon it.",
+    "Language": "English, Urdu, Mandarin",
+    "Country": "USA, UK",
+    "imdbRating": "8.3",
+    "imdbVotes": "972,584",
+    "imdbID": "tt0372784",
+    "Type": "movie",
+  },
+  {
+    "Title": "Avatar",
+    "Year": "2009",
+    "Rated": "PG-13",
+    "Released": "18 Dec 2009",
+    "Runtime": "162 min",
+    "Genre": "Action, Adventure, Fantasy",
+    "Director": "James Cameron",
+    "Writer": "James Cameron",
+    "Actors": "Sam Worthington, Zoe Saldana, Sigourney Weaver, Stephen Lang",
+    "Plot": "A paraplegic marine dispatched to the moon Pandora on a unique mission becomes torn between following his orders and protecting the world he feels is his home.",
+    "Language": "English, Spanish",
+    "Country": "USA, UK",
+    "imdbRating": "7.9",
+    "imdbVotes": "876,575",
+    "imdbID": "tt0499549",
+    "Type": "movie",
+  }
+];
+// function calculateRating (watchList) {
+//   var nolanList = watchList.filter(watchList => watchList.Director == 'Christopher Nolan');
+//   var sumPoint = nolanList.reduce(function(calcumulator, currentArray){
+//       return calcumulator + parseFloat(currentArray.imdbRating);
+//   }, 0);
+//   var nolanLength = nolanList.length;
+//   var averagePoint =  sumPoint / nolanLength;
+
+//   return averagePoint;
+// }
+function calculateRating(watchList){
+  var noLan = watchList.filter(x => x.Director =='Christopher Nolan');
+  var sumIMDB =noLan.reduce((x,n) => x+=parseFloat(n.imdbRating),0)
+console.log(sumIMDB)
+return sumIMDB/noLan.length
+}
+// var noLan = watchList.filter(x => x.Director =='Christopher Nolan');
+// console.log(noLan);
+// var sumIMDB = noLan.reduce((x,n) => x+=parseFloat(n.imdbRating),0)
+// console.log(sumIMDB)
+// console.log(t(watchList))
+// Expected results
+console.log(calculateRating(watchList)); // Output: 8.675
+
+//xay pthuc reduce
+const numb = [1,2,3,4,5]
+const ss = [
+    {name : 'Quan', age : 18 },{name : 'Anh', age : 17}
+]
+var x = numb.reduce((a,n)=>a+=n,0);
+console.log(x);
+var lk = ss.reduce((x,n)=>
+    parseInt(x +=n.age)
+,[])
+console.log( lk)
+//
+
+ 
+// Expected results:
+var arr = [
+    ['name', 'Sơn Đặng'],
+    ['age', 18],
+];
+
+let arrToObj = (arr) => arr.reduce((x, n) => {
+    x[n[0]] = n[1];
+    return x;
+}, {}); 
+console.log(arrToObj(arr)); // { name: 'Sơn Đặng', age: 18 }
+
+var test = ['java','php','.net']
+console.log(test.includes('java'))
+
+
+
+
+
+
+
+</script>
+</html>

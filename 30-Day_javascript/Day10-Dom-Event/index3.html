@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="https://www.youtube.com/">youtube</a>
+    <a href="https://www.facebook.com">facebook</a>
+    <br>
+    <div class="sss">box1
+        <button class="btn">timkiem</button>
+    </div>
+    <button class="btn-me">click Me ???</button>
+
+</body>
+<script>
+
+//1.preventDefault
+//2.stopPropagation
+
+
+//1.
+var x = document.querySelectorAll('a') // lay ra ca the a co link   //node list ms co forEach
+console.log(x)
+x.forEach(n => {
+    n.onclick = (e) =>{
+       if(!e.target.href.startsWith('https://www.youtube.com/')){
+         e.preventDefault() // ngan su kien mac dinh
+       }
+    }
+});
+
+//2.
+var b1 = document.querySelector('.sss')
+var btn = document.querySelector('.btn')
+
+b1.onclick = e =>{
+    console.log('box1')
+}
+
+btn.onclick = e =>{
+    e.stopPropagation(); // ngan su kien noi bot
+    console.log('button');
+}
+
+//
+/* Bài tập: Cho trước thẻ button, hãy viết code JS sao cho mỗi lần click vào button sẽ đổi màu chữ của
+ button lần lượt sang màu red, blue, green và sau 3 giây chỉ đổi màu red và blue (bỏ màu green)
+ */
+//c1
+// var buttonn = document.querySelector('.btn-me')
+// // console.log(buttonn)
+// function changeRed(){
+//     buttonn.style.color ='red'
+// }
+// function changBlue (){
+//     buttonn.style.color ='blue'
+// }
+// function changeYellow(){
+//     buttonn.style.color ='yellow'
+// }
+// var i=1;
+// buttonn.addEventListener('click', e => {    
+//     switch(i){
+//         case 1 : changeRed(); i++;break;
+//         case 2 : changBlue();i++;break;
+//         case 3 : changeYellow();i=1;break;
+//         default : console.log(i);
+//     }
+// })
+//c2
+var btnn = document.querySelector('.btn-me')
+let arrColor =['yellow','blue','red']
+let idexColor =0;
+
+function changeColor(){
+    btnn.style.color = arrColor[idexColor];
+    idexColor++;
+    if(idexColor >= arrColor.length){
+        idexColor = 0;
+    }
+    setTimeout(()=>{
+        if(arrColor[idexColor]==='blue'){
+            arrColor.splice(idexColor,1);
+        }
+    },3000)
+    
+}
+console.log(arrColor)
+
+btnn.addEventListener('click',changeColor);
+
+
+</script>
+</html>
